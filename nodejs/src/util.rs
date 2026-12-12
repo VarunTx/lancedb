@@ -12,6 +12,7 @@ use napi_derive::napi;
 use crate::error::NapiErrorExt;
 
 #[napi]
+#[allow(dead_code)]
 pub fn validate_arrow_extension_schemas(source: Buffer, target: Buffer) -> napi::Result<()> {
     let source = ipc_file_to_schema(source.to_vec()).default_error()?;
     let target = ipc_file_to_schema(target.to_vec()).default_error()?;
